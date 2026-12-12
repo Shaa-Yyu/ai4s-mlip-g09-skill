@@ -1,0 +1,13 @@
+%chk=ext_opt.chk
+%nprocshared=1
+%mem=500MB
+#p External="<SKILL_DIR>\scripts\g09_external_mace.cmd" Opt=(NoMicro,MaxCycle=100)
+
+Gaussian Berny Opt driven by local GPU MACE (for TS search, replace Opt=(...) with Opt=(TS,CalcFC,NoEigenTest,NoMicro))
+
+0 1
+O    0.000000    0.000000    0.150000
+H    0.000000    0.820000   -0.450000
+H    0.000000   -0.820000   -0.450000
+
+

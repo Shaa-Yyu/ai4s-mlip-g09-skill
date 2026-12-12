@@ -1,0 +1,13 @@
+%chk=frame_001.chk
+%nprocshared=4
+%mem=1GB
+#p B3LYP/6-311G(d,p) em=gd3bj Int=UltraFine Force
+
+DFT energy + force label for MACE fine-tuning
+
+0 1
+O    0.000000    0.000000    0.117300
+H    0.000000    0.757200   -0.469200
+H    0.000000   -0.757200   -0.469200
+
+

@@ -1,0 +1,22 @@
+{
+  "name": "custom_mace_ft",
+  "foundation_model": "medium",
+  "train_file": "dataset_train.extxyz",
+  "valid_file": "dataset_valid.extxyz",
+  "energy_key": "REF_energy",
+  "forces_key": "REF_forces",
+  "E0s": "average",
+  "multiheads_finetuning": false,
+  "batch_size": 4,
+  "valid_batch_size": 4,
+  "max_num_epochs": 80,
+  "lr": 0.001,
+  "forces_weight": 100.0,
+  "energy_weight": 1.0,
+  "ema": true,
+  "ema_decay": 0.99,
+  "swa": true,
+  "device": "cuda",
+  "default_dtype": "float32",
+  "seed": 42
+}

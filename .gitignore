@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+
+# Gaussian outputs & scratch
+*.chk
+*.fchk
+*.rwf
+*.int
+*.d2e
+*.skr
+*.log
+*.out
+_gscr/
+
+# MLIP / datasets / local release artifacts
+*.model
+*.extxyz
+*.xyz
+*.traj
+dist/
+.DS_Store
+Thumbs.db
