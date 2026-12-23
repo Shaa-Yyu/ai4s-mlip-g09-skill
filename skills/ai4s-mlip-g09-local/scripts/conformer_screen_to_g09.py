@@ -188,6 +188,16 @@ def main() -> int:
     queue_ps1 = outdir / f"run_{args.name}_g09_queue.ps1"
     queue_ps1.write_text("\n".join(ps_lines) + "\n", encoding="utf-8-sig")
 
+    sh_lines = [
+        "#!/usr/bin/env bash",
+        "set -euo pipefail",
+        'G_BIN="$(command -v g16 || command -v g09 || true)"',
+        'if [[ -z "$G_BIN" && -n "${GAUSS_EXEDIR:-}" ]]; then G_BIN="${GAUSS_EXEDIR}/g16"; [[ -x "$G_BIN" ]] || G_BIN="${GAUSS_EXEDIR}/g09"; fi',
+        'if [[ -z "$G_BIN" || ! -x "$G_BIN" ]]; then echo "Gaussian (g16/g09) not found." >&2; exit 1; fi',
+    ] + [f'echo "Running {r["name"]}.gjf ..."; "$G_BIN" "{r["name"]}.gjf" "{r["name"]}.log"' for r in rows]
+    queue_sh = outdir / f"run_{args.name}_g09_queue.sh"
+    queue_sh.write_bytes(("\n".join(sh_lines) + "\n").encode("utf-8"))
+
     summary = {
         "name": args.name,
         "smiles": args.smiles,
